@@ -3,7 +3,7 @@ import { CampagneService } from './campagne.service.js';
 import { CreateCampagneDto } from './dto/create-campagne.dto.js';
 import { UpdateCampagneDto } from './dto/update-campagne.dto.js';
 
-@Controller('campagne')
+@Controller('campagnes')
 export class CampagneController {
   constructor(private readonly campagneService: CampagneService) {}
 

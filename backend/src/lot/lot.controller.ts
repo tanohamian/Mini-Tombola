@@ -3,7 +3,7 @@ import { LotService } from './lot.service.js';
 import { CreateLotDto } from './dto/create-lot.dto.js';
 import { UpdateLotDto } from './dto/update-lot.dto.js';
 
-@Controller('lot')
+@Controller('lots')
 export class LotController {
   constructor(private readonly lotService: LotService) {}
 

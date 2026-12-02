@@ -19,4 +19,7 @@ export class Campagne {
     @UpdateDateColumn({
     type: 'datetime'})
     updatedAt?:Date
+
+    @Column({nullable:true,type:'real'})
+    probabilite_perte?:number
 }
