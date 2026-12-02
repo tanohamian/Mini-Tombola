@@ -1,4 +1,5 @@
-import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { Column, CreateDateColumn, Entity, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { Lot } from "../../lot/entities/lot.entity.js";
 
 @Entity('campagne')
 export class Campagne {
@@ -14,9 +15,12 @@ export class Campagne {
     date_fin!:Date
 
     @CreateDateColumn({type:'datetime'})
-    created_At?:Date
+    created_At!:Date
 
     @UpdateDateColumn({
     type: 'datetime'})
-    updatedAt?:Date
+    updatedAt!:Date
+
+    @OneToMany('Lot',(lot:Lot)=>lot.campagne)
+    lots:Lot[]
 }
