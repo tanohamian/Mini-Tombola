@@ -33,6 +33,12 @@ export class CampagneService {
       'Chaque probabilité doit être comprise entre 0 et 100',
       );
     }
+    //verifier si les stocks des lots ne sont pas négatifs
+    if(createCampagneDto.lots.some(lot=>lot.stock<=0)){
+      throw new BadRequestException(
+      'Chaque lot doit avoir un stock supérieur à zéro',
+      );
+    }
     //Avoir la probabilite totale des lots d'une campagne
     const totalProbabilite = createCampagneDto.lots.reduce(
       (total, lot) => total + lot.probabilite,
