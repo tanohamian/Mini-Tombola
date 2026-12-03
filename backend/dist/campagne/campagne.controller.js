@@ -26,13 +26,16 @@ let CampagneController = class CampagneController {
         return this.campagneService.findAll();
     }
     findOne(id) {
-        return this.campagneService.findOne(+id);
+        return this.campagneService.findOne(id);
+    }
+    statistique(id) {
+        return this.campagneService.statistique(id);
     }
     update(id, updateCampagneDto) {
-        return this.campagneService.update(+id, updateCampagneDto);
+        return this.campagneService.update(id, updateCampagneDto);
     }
     remove(id) {
-        return this.campagneService.remove(+id);
+        return this.campagneService.remove(id);
     }
 };
 __decorate([
@@ -56,6 +59,13 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], CampagneController.prototype, "findOne", null);
 __decorate([
+    Get(':id/statitiques'),
+    __param(0, Param('id')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", void 0)
+], CampagneController.prototype, "statistique", null);
+__decorate([
     Patch(':id'),
     __param(0, Param('id')),
     __param(1, Body()),
@@ -71,7 +81,7 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], CampagneController.prototype, "remove", null);
 CampagneController = __decorate([
-    Controller('campagne'),
+    Controller('campagnes'),
     __metadata("design:paramtypes", [CampagneService])
 ], CampagneController);
 export { CampagneController };

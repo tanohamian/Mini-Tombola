@@ -3,7 +3,7 @@ import { CampagneService } from './campagne.service.js';
 import { CreateCampagneDto } from './dto/create-campagne.dto.js';
 import { UpdateCampagneDto } from './dto/update-campagne.dto.js';
 
-@Controller('campagne')
+@Controller('campagnes')
 export class CampagneController {
   constructor(private readonly campagneService: CampagneService) {}
 
@@ -19,16 +19,23 @@ export class CampagneController {
 
   @Get(':id')
   findOne(@Param('id') id: string) {
-    return this.campagneService.findOne(+id);
+    return this.campagneService.findOne(id);
+  }
+
+  @Get(':id/statitiques')
+  statistique(@Param('id') id: string){
+    return this.campagneService.statistique(id)
   }
 
   @Patch(':id')
   update(@Param('id') id: string, @Body() updateCampagneDto: UpdateCampagneDto) {
-    return this.campagneService.update(+id, updateCampagneDto);
+    return this.campagneService.update(id, updateCampagneDto);
   }
 
   @Delete(':id')
   remove(@Param('id') id: string) {
-    return this.campagneService.remove(+id);
+    return this.campagneService.remove(id);
   }
+
+
 }

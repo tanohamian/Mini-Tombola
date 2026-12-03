@@ -7,6 +7,6 @@ export declare class LotController {
     create(createLotDto: CreateLotDto): string;
     findAll(): string;
     findOne(id: string): string;
-    update(id: string, updateLotDto: UpdateLotDto): string;
+    update(campagneId: string, lotId: string, updateLotDto: UpdateLotDto): Promise<string>;
     remove(id: string): string;
 }
