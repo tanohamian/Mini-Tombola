@@ -6,10 +6,13 @@ import { Lot } from "../../lot/entities/lot.entity.js";
 export class Participation {
     @PrimaryGeneratedColumn('uuid')
     id!:string
+    
     @Column()
     nom_participant!:string
+    
     @Column({type:'text'})
     numero_participant!:string
+    
     @Column({type:'datetime'})
     date_participation!:Date
    

@@ -21,7 +21,8 @@
     "test:debug": "vitest --inspect-brk --no-file-parallelism",
     "test:e2e": "vitest run --config ./vitest.config.e2e.ts",
     "test:campagne":"vitest run src/campagne/campagne.service.spec.ts",
-    "test:lot":"vitest run src/lot/lot.service.spec.ts"
+    "test:lot":"vitest run src/lot/lot.service.spec.ts",
+    "test:participation":"vitest run src/participation/participation.service.spec.ts"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",

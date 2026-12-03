@@ -3,13 +3,13 @@ import { ParticipationService } from './participation.service.js';
 import { CreateParticipationDto } from './dto/create-participation.dto.js';
 import { UpdateParticipationDto } from './dto/update-participation.dto.js';
 
-@Controller('participation')
+@Controller('campagnes')
 export class ParticipationController {
   constructor(private readonly participationService: ParticipationService) {}
 
-  @Post()
-  create(@Body() createParticipationDto: CreateParticipationDto) {
-    return this.participationService.create(createParticipationDto);
+  @Post(':campagneId/participations')
+  create(@Body() createParticipationDto: CreateParticipationDto, @Param('campagneId') campagneId:string) {
+    return this.participationService.create(createParticipationDto,campagneId);
   }
 
   @Get()
