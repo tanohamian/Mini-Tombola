@@ -10,7 +10,7 @@ export class Participation {
     @Column()
     nom_participant!:string
     
-    @Column({type:'text', unique:true})
+    @Column({type:'text'})
     numero_participant!:string
     
     @Column({type:'datetime'})

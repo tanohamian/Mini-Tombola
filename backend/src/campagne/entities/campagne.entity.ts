@@ -25,7 +25,7 @@ export class Campagne {
     @Column({nullable:true,type:'real'})
     probabilite_perte?:number
 
-    @OneToMany('Lot',(lot:Lot)=>lot.campagne)
+    @OneToMany('Lot',(lot:Lot)=>lot.campagne,{cascade:true})
     lots:Lot[]
 
     @OneToMany('Participation',(participation:Participation)=>participation.campagne)
