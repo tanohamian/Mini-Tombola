@@ -8,18 +8,18 @@ export class LotController {
   constructor(private readonly lotService: LotService) {}
 
   @Post(':campagneId/lots')
-  create(@Body() createLotDto: CreateLotDto) {
-    return this.lotService.create(createLotDto);
+  create(@Body() createLotDto: CreateLotDto,@Param('campagneId') campagneId: string) {
+    return this.lotService.create(createLotDto,campagneId);
   }
 
   @Get(':campagneId/lots')
-  findAll() {
-    return this.lotService.findAll();
+  findAll(@Param('campagneId') campagneId: string) {
+    return this.lotService.findAll(campagneId);
   }
 
   @Get(':campagneId/lots/:lotId')
-  findOne(@Param('id') id: string) {
-    return this.lotService.findOne(id);
+  findOne(@Param('lotId') lotId: string,@Param('campagneId') campagneId: string) {
+    return this.lotService.findOne(campagneId,lotId);
   }
 
   @Patch(':campagneId/lots/:lotId')
@@ -28,7 +28,7 @@ export class LotController {
   }
 
   @Delete(':campagneId/lots/:lotId')
-  remove(@Param('id') id: string) {
-    return this.lotService.remove(+id);
+  remove(@Param('lotId') lotId: string,@Param('campagneId') campagneId: string) {
+    return this.lotService.remove(campagneId,lotId);
   }
 }

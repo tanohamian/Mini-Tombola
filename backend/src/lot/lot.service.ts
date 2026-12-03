@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { CreateLotDto } from './dto/create-lot.dto.js';
 import { UpdateLotDto } from './dto/update-lot.dto.js';
 import { InjectRepository } from '@nestjs/typeorm';
@@ -8,16 +8,28 @@ import { Lot } from './entities/lot.entity.js';
 @Injectable()
 export class LotService {
   constructor(@InjectRepository(Lot) private readonly lotRepository:Repository<Lot>){}
-  create(createLotDto: CreateLotDto) {
-    return 'This action adds a new lot';
+  async create(createLotDto: CreateLotDto,campagneId:string) {
+    const lotExistant = await this.lotRepository.findOne({
+      where:{
+        nom:createLotDto.nom,
+        campagne:{
+          id:campagneId
+        }
+      }
+    })
+
+    if(lotExistant){
+      throw new ConflictException("un lot avec ce nom pour cette campagne existe déja")
+    }
+
   }
 
-  findAll() {
+  findAll(campagneId:string) {
     return `This action returns all lot`;
   }
 
-  findOne(id: string) {
-    return `This action returns a #${id} lot`;
+  findOne(campagneId: string,lotId:string) {
+    return `This action returns a  lot`;
   }
 
   async update(campagneId: string, lotId:string, updateLotDto: UpdateLotDto) {
@@ -35,7 +47,7 @@ export class LotService {
     return `This action updates a #${campagneId} lot`;
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} lot`;
+  remove(campagneId: string,lotId:string) {
+    return `This action removes alot`;
   }
 }
