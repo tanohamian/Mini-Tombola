@@ -18,8 +18,12 @@ export class LotService {
       const campagneRepository = manager.getRepository(Campagne);
 
       const campagne = await campagneRepository.findOne({
-        where: { id: campagneId },
-        relations: { lots: true },
+        where:{
+          id: campagneId,
+        },
+        relations:{
+          lots:true
+        }
       });
 
       if (!campagne) {
@@ -72,10 +76,9 @@ export class LotService {
       });
 
       await lotRepository.save(nouveauLot);
-
-      campagne.probabilite_perte = 100 - nouveauTotal;
-
-      await campagneRepository.save(campagne);
+      await campagneRepository.update(campagneId, {
+        probabilite_perte: 100 - nouveauTotal,
+      });
 
       return nouveauLot;
     });
