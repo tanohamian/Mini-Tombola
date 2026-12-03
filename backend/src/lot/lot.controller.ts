@@ -7,19 +7,19 @@ import { UpdateLotDto } from './dto/update-lot.dto.js';
 export class LotController {
   constructor(private readonly lotService: LotService) {}
 
-  @Post()
+  @Post(':campagneId/lots')
   create(@Body() createLotDto: CreateLotDto) {
     return this.lotService.create(createLotDto);
   }
 
-  @Get('lots')
+  @Get(':campagneId/lots')
   findAll() {
     return this.lotService.findAll();
   }
 
-  @Get('lots/:lotId')
+  @Get(':campagneId/lots/:lotId')
   findOne(@Param('id') id: string) {
-    return this.lotService.findOne(+id);
+    return this.lotService.findOne(id);
   }
 
   @Patch(':campagneId/lots/:lotId')

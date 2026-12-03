@@ -8,8 +8,8 @@ export class Participation {
     id!:string
     @Column()
     nom_participant!:string
-    @Column()
-    numero_particpant!:number
+    @Column({type:'text'})
+    numero_participant!:string
     @Column({type:'datetime'})
     date_participation!:Date
    

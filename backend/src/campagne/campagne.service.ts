@@ -44,7 +44,7 @@ export class CampagneService {
         'La somme des probabilités dépasse 100 %',
       );
     }
-     //calculer la probilite de perte
+     //calculer la probabilité de perte
     const probabilitePerte = 100 - totalProbabilite;
 
     //comparer les deux de debut et de fin
@@ -103,7 +103,12 @@ export class CampagneService {
   }
 
   async findAll() {
-    return await this.campagneRepository.find();
+    return await this.campagneRepository.find({
+      relations:{
+        lots:true,
+        participations:true
+      }
+    });
   }
 
   async findOne(id: string) {
@@ -132,9 +137,17 @@ export class CampagneService {
         participations:true
       }
     })
-    if(!campagne){
+     if(!campagne){
       throw new NotFoundException("cette campagne n'existe pas")
     }
+    const dateDebut = updateCampagneDto.date_debut ?? campagne.date_debut;
+    const dateFin = updateCampagneDto.date_fin ?? campagne.date_fin;
+    if (dateFin <= dateDebut) {
+      throw new BadRequestException(
+        'La date de fin doit être supérieure à la date de début',
+      );
+    }
+   
 
     Object.assign(campagne,updateCampagneDto)
     await this.campagneRepository.save(campagne)
@@ -155,7 +168,7 @@ export class CampagneService {
     if(!campagne){
       throw new NotFoundException("cette campagne n'existe pas")
     }
-    await this.campagneRepository.remove(campagne)
+    await this.campagneRepository.softRemove(campagne)
     return {message:'campagne supprimée'}
   }
 
@@ -166,7 +179,9 @@ export class CampagneService {
       },
       relations:{
         lots:true,
-        participations:true
+        participations:{
+          lot:true
+        }
       }
     })
     if(!campagne){
@@ -176,10 +191,9 @@ export class CampagneService {
     const nombre_participation = campagne.participations.length
     const nombre_gain = campagne.participations.filter(partcip=>partcip.lot !== null).length
     const stock_restant = campagne.lots.map(lot=>{
-      const nombre_lot_gagnes = campagne.participations.filter(part=> part.lot?.id === lot.id ).length
       return {
         nom:lot.nom,
-        stock_restant : lot.stock - nombre_lot_gagnes
+        stock_restant : lot.stock
       }
     }
     )

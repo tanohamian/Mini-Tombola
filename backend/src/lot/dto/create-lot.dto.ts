@@ -1,9 +1,13 @@
-import { IsNotEmpty, IsNumber, IsString } from "class-validator";
+import { IsInt, IsNotEmpty, IsNumber, IsString, Min } from "class-validator";
 
 export class CreateLotDto {
     @IsString()
     @IsNotEmpty()
     nom!:string
+
+    @IsInt()
+    @Min(1)
+    stock!:number
 
     @IsNumber()
     @IsNotEmpty()

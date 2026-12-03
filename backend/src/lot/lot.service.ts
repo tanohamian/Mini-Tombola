@@ -16,7 +16,7 @@ export class LotService {
     return `This action returns all lot`;
   }
 
-  findOne(id: number) {
+  findOne(id: string) {
     return `This action returns a #${id} lot`;
   }
 

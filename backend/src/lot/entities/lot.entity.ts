@@ -1,4 +1,4 @@
-import { Column, CreateDateColumn, Entity, ManyToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { Column, CreateDateColumn, Entity, ManyToOne, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
 import { Campagne } from "../../campagne/entities/campagne.entity.js";
 import { Participation } from "../../participation/entities/participation.entity.js";
 
@@ -24,7 +24,7 @@ export class Lot {
     @UpdateDateColumn({type: 'datetime'})
     updatedAt!:Date
 
-    @ManyToOne('Participation',(participation:Participation)=>participation.lot)
+    @OneToMany('Participation',(participation:Participation)=>participation.lot)
     participations:Participation[]
 
 }

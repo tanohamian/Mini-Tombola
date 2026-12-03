@@ -7,10 +7,13 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 import { Module } from '@nestjs/common';
 import { LotService } from './lot.service.js';
 import { LotController } from './lot.controller.js';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { Lot } from './entities/lot.entity.js';
 let LotModule = class LotModule {
 };
 LotModule = __decorate([
     Module({
+        imports: [TypeOrmModule.forFeature([Lot])],
         controllers: [LotController],
         providers: [LotService],
     })
