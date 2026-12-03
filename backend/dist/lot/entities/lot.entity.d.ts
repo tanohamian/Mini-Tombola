@@ -9,4 +9,5 @@ export declare class Lot {
     created_At: Date;
     updatedAt: Date;
     participations: Participation[];
+    deletedAt?: Date | null;
 }

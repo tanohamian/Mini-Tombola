@@ -4,9 +4,10 @@ import { UpdateLotDto } from './dto/update-lot.dto.js';
 export declare class LotController {
     private readonly lotService;
     constructor(lotService: LotService);
-    create(createLotDto: CreateLotDto): string;
-    findAll(): string;
-    findOne(id: string): string;
-    update(campagneId: string, lotId: string, updateLotDto: UpdateLotDto): Promise<string>;
-    remove(id: string): string;
+    create(createLotDto: CreateLotDto, campagneId: string): Promise<import("./entities/lot.entity.js").Lot>;
+    findOne(lotId: string, campagneId: string): Promise<import("./entities/lot.entity.js").Lot>;
+    update(campagneId: string, lotId: string, updateLotDto: UpdateLotDto): Promise<import("./entities/lot.entity.js").Lot>;
+    remove(lotId: string, campagneId: string): Promise<{
+        message: string;
+    }>;
 }

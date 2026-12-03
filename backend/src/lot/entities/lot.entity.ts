@@ -1,4 +1,4 @@
-import { Column, CreateDateColumn, Entity, ManyToOne, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { Column, CreateDateColumn, DeleteDateColumn, Entity, ManyToOne, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
 import { Campagne } from "../../campagne/entities/campagne.entity.js";
 import { Participation } from "../../participation/entities/participation.entity.js";
 
@@ -26,5 +26,8 @@ export class Lot {
 
     @OneToMany('Participation',(participation:Participation)=>participation.lot)
     participations:Participation[]
+
+    @DeleteDateColumn({ type: 'datetime' })
+    deletedAt?: Date | null;
 
 }

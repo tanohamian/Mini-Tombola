@@ -19,40 +19,33 @@ let LotController = class LotController {
     constructor(lotService) {
         this.lotService = lotService;
     }
-    create(createLotDto) {
-        return this.lotService.create(createLotDto);
+    create(createLotDto, campagneId) {
+        return this.lotService.create(createLotDto, campagneId);
     }
-    findAll() {
-        return this.lotService.findAll();
-    }
-    findOne(id) {
-        return this.lotService.findOne(id);
+    findOne(lotId, campagneId) {
+        return this.lotService.findOne(campagneId, lotId);
     }
     update(campagneId, lotId, updateLotDto) {
         return this.lotService.update(campagneId, lotId, updateLotDto);
     }
-    remove(id) {
-        return this.lotService.remove(+id);
+    remove(lotId, campagneId) {
+        return this.lotService.remove(campagneId, lotId);
     }
 };
 __decorate([
     Post(':campagneId/lots'),
     __param(0, Body()),
+    __param(1, Param('campagneId')),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [CreateLotDto]),
+    __metadata("design:paramtypes", [CreateLotDto, String]),
     __metadata("design:returntype", void 0)
 ], LotController.prototype, "create", null);
 __decorate([
-    Get(':campagneId/lots'),
-    __metadata("design:type", Function),
-    __metadata("design:paramtypes", []),
-    __metadata("design:returntype", void 0)
-], LotController.prototype, "findAll", null);
-__decorate([
     Get(':campagneId/lots/:lotId'),
-    __param(0, Param('id')),
+    __param(0, Param('lotId')),
+    __param(1, Param('campagneId')),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
+    __metadata("design:paramtypes", [String, String]),
     __metadata("design:returntype", void 0)
 ], LotController.prototype, "findOne", null);
 __decorate([
@@ -66,9 +59,10 @@ __decorate([
 ], LotController.prototype, "update", null);
 __decorate([
     Delete(':campagneId/lots/:lotId'),
-    __param(0, Param('id')),
+    __param(0, Param('lotId')),
+    __param(1, Param('campagneId')),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [String]),
+    __metadata("design:paramtypes", [String, String]),
     __metadata("design:returntype", void 0)
 ], LotController.prototype, "remove", null);
 LotController = __decorate([

@@ -12,11 +12,6 @@ export class LotController {
     return this.lotService.create(createLotDto,campagneId);
   }
 
-  @Get(':campagneId/lots')
-  findAll(@Param('campagneId') campagneId: string) {
-    return this.lotService.findAll(campagneId);
-  }
-
   @Get(':campagneId/lots/:lotId')
   findOne(@Param('lotId') lotId: string,@Param('campagneId') campagneId: string) {
     return this.lotService.findOne(campagneId,lotId);

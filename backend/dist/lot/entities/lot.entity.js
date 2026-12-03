@@ -7,7 +7,7 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { Column, CreateDateColumn, Entity, ManyToOne, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { Column, CreateDateColumn, DeleteDateColumn, Entity, ManyToOne, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
 import { Campagne } from "../../campagne/entities/campagne.entity.js";
 let Lot = class Lot {
     id;
@@ -18,6 +18,7 @@ let Lot = class Lot {
     created_At;
     updatedAt;
     participations;
+    deletedAt;
 };
 __decorate([
     PrimaryGeneratedColumn('uuid'),
@@ -51,6 +52,10 @@ __decorate([
     OneToMany('Participation', (participation) => participation.lot),
     __metadata("design:type", Array)
 ], Lot.prototype, "participations", void 0);
+__decorate([
+    DeleteDateColumn({ type: 'datetime' }),
+    __metadata("design:type", Object)
+], Lot.prototype, "deletedAt", void 0);
 Lot = __decorate([
     Entity('lot')
 ], Lot);

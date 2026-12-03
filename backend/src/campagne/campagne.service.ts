@@ -36,7 +36,7 @@ export class CampagneService {
     //verifier si les stocks des lots ne sont pas négatifs
     if(createCampagneDto.lots.some(lot=>lot.stock<=0)){
       throw new BadRequestException(
-      'Chaque lot doit avoir un supérieur à zéro',
+      'Chaque lot doit avoir un stock supérieur à zéro',
       );
     }
     //Avoir la probabilite totale des lots d'une campagne

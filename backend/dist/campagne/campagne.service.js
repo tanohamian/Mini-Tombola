@@ -33,9 +33,15 @@ let CampagneService = class CampagneService {
         if (createCampagneDto.lots.some(lot => lot.probabilite < 0 || lot.probabilite > 100)) {
             throw new BadRequestException('Chaque probabilité doit être comprise entre 0 et 100');
         }
+        if (createCampagneDto.lots.some(lot => lot.stock <= 0)) {
+            throw new BadRequestException('Chaque lot doit avoir un stock supérieur à zéro');
+        }
         const totalProbabilite = createCampagneDto.lots.reduce((total, lot) => total + lot.probabilite, 0);
         if (totalProbabilite > 100) {
             throw new BadRequestException('La somme des probabilités dépasse 100 %');
+        }
+        if (createCampagneDto.lots.some(lot => lot.stock <= 0)) {
+            throw new BadRequestException('Le stock de chaque lot doit être supérieur à zéro');
         }
         const probabilitePerte = 100 - totalProbabilite;
         if (createCampagneDto.date_fin <= createCampagneDto.date_debut) {
