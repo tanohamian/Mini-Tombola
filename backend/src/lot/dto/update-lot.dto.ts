@@ -1,4 +1,17 @@
-import { PartialType } from '@nestjs/mapped-types';
-import { CreateLotDto } from './create-lot.dto.js';
 
-export class UpdateLotDto extends PartialType(CreateLotDto) {}
+import { IsInt, IsNumber, IsOptional, IsString } from 'class-validator';
+
+export class UpdateLotDto {
+    @IsOptional()
+    @IsString()
+    nom!:string
+
+    @IsOptional()
+    @IsNumber()
+    probabilite!:number
+
+
+    @IsOptional()
+    @IsInt()
+    stock!:number
+}

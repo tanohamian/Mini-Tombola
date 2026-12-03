@@ -29,5 +29,5 @@ export class Campagne {
     lots:Lot[]
 
     @OneToMany('Participation',(participation:Participation)=>participation.campagne)
-    particiations:Participation[]
+    participations:Participation[]
 }

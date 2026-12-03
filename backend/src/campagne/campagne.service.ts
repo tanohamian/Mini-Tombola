@@ -1,13 +1,15 @@
-import { BadRequestException, ConflictException, Injectable } from '@nestjs/common';
-import { CreateCampagneDto } from './dto/create-campagne.dto.js';
+import { BadRequestException, ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { UpdateCampagneDto } from './dto/update-campagne.dto.js';
-import { DataSource} from 'typeorm';
+import { DataSource, Repository} from 'typeorm';
 import { Campagne } from './entities/campagne.entity.js';
 import { Lot } from '../lot/entities/lot.entity.js';
+import { InjectRepository } from '@nestjs/typeorm';
+import { CreateCampagneDto } from './dto/create-campagne.dto.js';
 
 @Injectable()
 export class CampagneService {
   constructor(
+    @InjectRepository(Campagne) private readonly campagneRepository:Repository<Campagne>,
     private readonly dataSource:DataSource
   ){}
   async create(createCampagneDto: CreateCampagneDto) {
@@ -69,7 +71,7 @@ export class CampagneService {
         );
 
       }
-
+      //créer une campagne
       const nouvelleCampagne = await manager.save(manager.create(Campagne,{
         titre:createCampagneDto.titre,
         date_debut:createCampagneDto.date_debut,
@@ -77,16 +79,17 @@ export class CampagneService {
         probabilite_perte:probabilitePerte
       }))
 
+      //créer les lots d'une campagne
       await manager.save(
-        createCampagneDto.lots.map(lot=>{
+        createCampagneDto.lots.map(lot=>
           manager.create(Lot,{
             ...lot,
             campagne:nouvelleCampagne
           })
-        })
+        )
       )
       
-      /*return await manager.findOne(Campagne,{
+     return await manager.findOne(Campagne,{
         where:{
           id:nouvelleCampagne.id
         },
@@ -94,24 +97,97 @@ export class CampagneService {
           lots:true,
           participations:true
         }
-      })*/
+      })
     })
     
   }
 
-  findAll() {
-    return `This action returns all campagne`;
+  async findAll() {
+    return await this.campagneRepository.find();
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} campagne`;
+  async findOne(id: string) {
+    const campagne = await this.campagneRepository.findOne({
+      where:{
+        id:id
+      },
+      relations:{
+        lots:true,
+        participations:true
+      }
+    })
+    if(!campagne){
+      throw new NotFoundException("cette campagne n'existe pas")
+    }
+    return campagne;
   }
 
-  update(id: number, updateCampagneDto: UpdateCampagneDto) {
-    return `This action updates a #${id} campagne`;
+  async update(id: string, updateCampagneDto: UpdateCampagneDto) {
+     const campagne = await this.campagneRepository.findOne({
+      where:{
+        id:id
+      },
+      relations:{
+        lots:true,
+        participations:true
+      }
+    })
+    if(!campagne){
+      throw new NotFoundException("cette campagne n'existe pas")
+    }
+
+    Object.assign(campagne,updateCampagneDto)
+    await this.campagneRepository.save(campagne)
+    return campagne
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} campagne`;
+  
+  async remove(id: string) {
+     const campagne = await this.campagneRepository.findOne({
+      where:{
+        id:id
+      },
+      relations:{
+        lots:true,
+        participations:true
+      }
+    })
+    if(!campagne){
+      throw new NotFoundException("cette campagne n'existe pas")
+    }
+    await this.campagneRepository.remove(campagne)
+    return {message:'campagne supprimée'}
+  }
+
+  async statistique(id:string){
+    const campagne = await this.campagneRepository.findOne({
+      where:{
+        id:id
+      },
+      relations:{
+        lots:true,
+        participations:true
+      }
+    })
+    if(!campagne){
+      throw new NotFoundException("cette campagne n'existe pas")
+    }
+
+    const nombre_participation = campagne.participations.length
+    const nombre_gain = campagne.participations.filter(partcip=>partcip.lot !== null).length
+    const stock_restant = campagne.lots.map(lot=>{
+      const nombre_lot_gagnes = campagne.participations.filter(part=> part.lot?.id === lot.id ).length
+      return {
+        nom:lot.nom,
+        stock_restant : lot.stock - nombre_lot_gagnes
+      }
+    }
+    )
+
+    return {
+      participation:nombre_participation,
+      gain:nombre_gain,
+      stock_restant
+    }
   }
 }
