@@ -360,6 +360,34 @@ describe('CampagneService - Integration', () => {
     ).rejects.toThrow(NotFoundException);
   });
 
+  it('Refuser la création si un lot possède un stock égal à zéro', async () => {
+      await expect(
+        service.create({
+          titre: 'Campagne Noël',
+          date_debut: new Date('2026-12-01'),
+          date_fin: new Date('2026-12-31'),
+          lots: [
+            { nom: 'Téléphone', probabilite: 20, stock: 5 },
+            { nom: 'Ordinateur', probabilite: 10, stock: 0 },
+          ],
+        }),
+      ).rejects.toThrow(BadRequestException);
+  });
+
+  it('Refuser la création si un lot possède un stock négatif', async () => {
+    await expect(
+      service.create({
+        titre: 'Campagne Noël',
+        date_debut: new Date('2026-12-01'),
+        date_fin: new Date('2026-12-31'),
+        lots: [
+          { nom: 'Téléphone', probabilite: 20, stock: 5 },
+          { nom: 'Ordinateur', probabilite: 10, stock: -2 },
+        ],
+      }),
+    ).rejects.toThrow(BadRequestException);
+  });
+
   /*it("Calculer les statistiques d'une campagne", async () => {
       const campagneCreee = await service.create({
         titre: 'Campagne Pâques',

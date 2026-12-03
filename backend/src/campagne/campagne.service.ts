@@ -50,6 +50,14 @@ export class CampagneService {
         'La somme des probabilités dépasse 100 %',
       );
     }
+
+    //verifier si les stocks des lots ne sont pas négatifs
+    if(createCampagneDto.lots.some(lot=>lot.stock<=0)){
+      throw new BadRequestException(
+        'Le stock de chaque lot doit être supérieur à zéro'
+      )
+    }
+
      //calculer la probabilité de perte
     const probabilitePerte = 100 - totalProbabilite;
 
