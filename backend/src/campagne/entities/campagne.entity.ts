@@ -1,4 +1,6 @@
-import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { Column, CreateDateColumn, Entity, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { Lot } from "../../lot/entities/lot.entity.js";
+import { Participation } from "../../participation/entities/participation.entity.js";
 
 @Entity('campagne')
 export class Campagne {
@@ -14,7 +16,7 @@ export class Campagne {
     date_fin!:Date
 
     @CreateDateColumn({type:'datetime'})
-    created_At?:Date
+    created_At!:Date
 
     @UpdateDateColumn({
     type: 'datetime'})
@@ -22,4 +24,10 @@ export class Campagne {
 
     @Column({nullable:true,type:'real'})
     probabilite_perte?:number
+
+    @OneToMany('Lot',(lot:Lot)=>lot.campagne)
+    lots:Lot[]
+
+    @OneToMany('Participation',(participation:Participation)=>participation.campagne)
+    particiations:Participation[]
 }
