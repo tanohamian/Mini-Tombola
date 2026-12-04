@@ -15,7 +15,7 @@ Pour lancer le projet, il faut avoir installé :
 
 ### Backend
 
-Ouvrir un terminal et se placer dans le dossier Backend :
+Ouvrir un terminal et se placer dans le dossier backend :
 
 cd backend
 
