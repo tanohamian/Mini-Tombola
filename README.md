@@ -85,3 +85,33 @@ Pour participer à une campagne, l'utilisateur renseigne simplement son nom et s
 La probabilité de gain est définie par l'administrateur lors de la configuration de la campagne.
 
 Ce choix permet de contrôler les chances de gain associées à chaque campagne sans effectuer automatiquement un calcul basé sur le stock disponible.
+
+## 6. Améliorations possibles
+
+Avec plus de temps, plusieurs améliorations pourraient être apportées à Mini-Tombola.
+
+### Améliorations du frontend
+
+- Améliorer la gestion des appels à l'API et des erreurs.
+- Ajouter des indicateurs de chargement (loaders) pendant les opérations.
+- Améliorer les validations des formulaires et les messages affichés aux utilisateurs.
+- Développer une interface d'administration pour créer et gérer les campagnes et les lots.
+
+### Améliorations du backend
+
+- Ajouter un système d'authentification.
+- Mettre en place une gestion des rôles et des permissions.
+- Renforcer la sécurité des routes.
+- Ajouter un historique des actions effectuées par les administrateurs.
+- Préparer le déploiement de l'application en production.
+
+### Nouvelles fonctionnalités
+
+- Permettre aux utilisateurs de créer un compte et de consulter leurs participations.
+- Intégrer des moyens de paiement Mobile Money.
+- Ajouter un système de notifications pour informer les utilisateurs des nouvelles campagnes et des résultats.
+- Mettre en place un système de suivi de la livraison des lots, depuis leur attribution jusqu'à leur réception par le gagnant.
+- Ajouter un programme de fidélité permettant de récompenser les utilisateurs réguliers.
+- Proposer des campagnes thématiques, par exemple pour soutenir des projets communautaires ou de développement rural.
+
+L'objectif à long terme serait de faire évoluer Mini-Tombola vers une véritable plateforme de tombolas, permettant aux utilisateurs de découvrir différentes campagnes, de participer et de suivre leurs gains.
