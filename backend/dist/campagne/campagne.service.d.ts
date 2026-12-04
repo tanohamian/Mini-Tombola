@@ -7,7 +7,13 @@ export declare class CampagneService {
     private readonly dataSource;
     constructor(campagneRepository: Repository<Campagne>, dataSource: DataSource);
     create(createCampagneDto: CreateCampagneDto): Promise<Campagne | null>;
-    findAll(): Promise<Campagne[]>;
+    findAll(): Promise<{
+        id: string;
+        titre: string;
+        date_debut: Date;
+        date_fin: Date;
+        nombre_participations: number;
+    }[]>;
     findOne(id: string): Promise<Campagne>;
     update(id: string, updateCampagneDto: UpdateCampagneDto): Promise<Campagne>;
     remove(id: string): Promise<{

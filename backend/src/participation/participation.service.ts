@@ -131,6 +131,10 @@ export class ParticipationService {
       });
 
       await participationRepository.save(nouvelleParticipation);
+
+      console.log("nouvelleParticipation.lot :", nouvelleParticipation.lot);
+      console.log("nom du lot :", nouvelleParticipation.lot?.nom);
+
       const lotsRestants = await lotRepository.find({
         where: {
           campagne: { id: campagneId },
@@ -148,7 +152,13 @@ export class ParticipationService {
         probabilite_perte: nouvelleProbabilitePerte,
       });
 
-      return nouvelleParticipation
+      return {
+        id:nouvelleParticipation.id,
+        nom_participant:nouvelleParticipation.nom_participant,
+        lot:lotGagne ?{
+          nom: lotGagne.nom
+        }:null
+      }
 
     })
 

@@ -20,7 +20,7 @@ describe('CampagneService - Integration', () => {
       imports: [
         TypeOrmModule.forRoot({
           type: 'better-sqlite3',
-          database: ':memory:',
+          database: 'database.sqlite',
           entities: [Campagne, Lot, Participation],
           synchronize: true,
         }),
@@ -41,7 +41,7 @@ describe('CampagneService - Integration', () => {
   it("Création d'une campagne avec des lots différents", async () => {
 
     const createCampagneDto: CreateCampagneDto = {
-      titre: 'Campagne Noël',
+      titre: 'Campagne Journalière',
       date_debut: new Date('2026-12-01T00:00:00'),
       date_fin: new Date('2026-12-31T23:59:59'),
       lots: [
@@ -60,7 +60,7 @@ describe('CampagneService - Integration', () => {
 
     const resultat = await service.create(createCampagneDto);
     expect(resultat).not.toBeNull();
-    expect(resultat?.titre).toBe('Campagne Noël');
+    expect(resultat?.titre).toBe('Campagne Journalière');
     expect(resultat?.probabilite_perte).toBe(70);
     expect(resultat?.lots).toHaveLength(2);
   });
@@ -387,60 +387,6 @@ describe('CampagneService - Integration', () => {
       }),
     ).rejects.toThrow(BadRequestException);
   });
-
-  /*it("Calculer les statistiques d'une campagne", async () => {
-      const campagneCreee = await service.create({
-        titre: 'Campagne Pâques',
-        date_debut: new Date('2027-03-02'),
-        date_fin: new Date('2027-03-31'),
-        lots: [
-          { nom: 'Téléphone', probabilite: 20, stock: 3 },
-          { nom: 'Ordinateur', probabilite: 10, stock: 3 },
-        ],
-      });
-
-      const telephone = campagneCreee!.lots.find(
-        lot => lot.nom === 'Téléphone',
-      );
-
-      const participationRepository = dataSource.getRepository(Participation);
-
-      await participationRepository.save([
-        {
-          nom_participant: 'Jean',
-          numero_particpant: "0700000001",
-          date_participation: new Date(),
-          campagne: campagneCreee!,
-          lot: telephone!,
-        },
-        {
-          nom_participant: 'Paul',
-          numero_particpant: "0700000002",
-          date_participation: new Date(),
-          campagne: campagneCreee!,
-          lot: telephone!,
-        },
-        {
-          nom_participant: 'Marie',
-          numero_particpant: "0700000003",
-          date_participation: new Date(),
-          campagne: campagneCreee!,
-          lot: null,
-        },
-      ]);
-
-      const statistiques = await service.statistique(campagneCreee!.id);
-
-      expect(statistiques.participation).toBe(3);
-      expect(statistiques.gain).toBe(2);
-
-      expect(statistiques.stock_restant).toEqual(
-        expect.arrayContaining([
-          { nom: 'Téléphone', stock_restant: 3 },
-          { nom: 'Ordinateur', stock_restant: 3 },
-        ]),
-      );
-  });*/
 
   afterAll(async () => {
     await moduleRef.close();

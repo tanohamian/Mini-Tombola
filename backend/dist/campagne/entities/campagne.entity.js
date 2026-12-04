@@ -51,7 +51,7 @@ __decorate([
     __metadata("design:type", Number)
 ], Campagne.prototype, "probabilite_perte", void 0);
 __decorate([
-    OneToMany('Lot', (lot) => lot.campagne),
+    OneToMany('Lot', (lot) => lot.campagne, { cascade: true }),
     __metadata("design:type", Array)
 ], Campagne.prototype, "lots", void 0);
 __decorate([
