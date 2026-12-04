@@ -6,43 +6,43 @@ import type{ Campagne } from "../types/interface";
 import { EnTete } from "./enTete";
 import { Participation } from "./participation";
 import { CampagneList } from "./campagneList";
+import { CampagneListes } from "../actions/campagne";
 
 
 type Props = {
-  campaigns: Campagne[];
+  campagnes: Campagne[];
 };
 
-export function AccueilElement({ campaigns }: Props) {
-  const [selectedCampaignId, setSelectedCampaignId] = useState<string | null>(null);
+export function AccueilElement({ campagnes }: Props) {
+  const [selectionneCampagneId, setSelectionneCampagneId] = useState<string | null>(null);
 
-  const headingRef = useRef<HTMLDivElement>(null);
+  const enteteRef = useRef<HTMLDivElement>(null);
 
-  // Retrouver la campagne sélectionnée
-  const selectedCampaign = campaigns.find(
-    (campaign) => campaign.id === selectedCampaignId,
+  const selectedCampaign = campagnes.find(
+    (campagne) => campagne.id === selectionneCampagneId,
   );
 
-  function goHome() {
-    setSelectedCampaignId(null);
-    headingRef.current?.focus();
+  async function retourAccueil() {
+    setSelectionneCampagneId(null);
+    enteteRef.current?.focus();
   }
 
   return (
     <>
-      <EnTete onHome={goHome} />
+      <EnTete retourAccueil={retourAccueil} />
 
-      <div ref={headingRef} tabIndex={-1} className="outline-none">
+      <div ref={enteteRef} tabIndex={-1} className="outline-none">
         {selectedCampaign ? (
           <Participation
             key={selectedCampaign.id}
-            campaign={selectedCampaign}
-            onBack={goHome}
+            campagne={selectedCampaign}
+            onBack={retourAccueil}
           />
         ) : (
           <CampagneList
-            campaigns={campaigns}
+            campagnes={campagnes}
             onPlay={(campaignId) => {
-              setSelectedCampaignId(campaignId);
+              setSelectionneCampagneId(campaignId);
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
           />

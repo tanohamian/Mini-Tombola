@@ -1,20 +1,27 @@
+'use client'
+import { useEffect, useState } from "react";
 import { Campagne } from "../types/interface";
 import { Icon } from "./icon";
 
 
 
 type Props = {
-  campaign: Campagne;
+  campagne: Campagne;
   index: number;
   onPlay: () => void;
 };
 
-export function CampaignCard({ campaign, index, onPlay }: Props) {
-  const now = new Date();
-  const dateDebut = new Date(campaign.date_debut);
-  const dateFin = new Date(campaign.date_fin);
+export function CampagneCard({ campagne, index, onPlay }: Props) {
+  const [now, setNow] = useState<Date | null>(null);
+  
+  useEffect(() => {
+    setNow(new Date());
+  }, []);
+  
+  const dateDebut = new Date(campagne.date_debut);
+  const dateFin = new Date(campagne.date_fin);
 
-  const disponible = now >= dateDebut && now <= dateFin;
+  const disponible = now! >= dateDebut && now! <= dateFin;
 
   const focus =
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5426a8] focus-visible:ring-offset-4";
@@ -39,7 +46,7 @@ export function CampaignCard({ campaign, index, onPlay }: Props) {
         </div>
 
         <h3 className="max-w-[280px] text-[28px] leading-[1.18] font-bold tracking-[-.9px]">
-          {campaign.titre}
+          {campagne.titre}
         </h3>
 
         <p className="mt-3 text-sm">
@@ -55,7 +62,7 @@ export function CampaignCard({ campaign, index, onPlay }: Props) {
           </p>
 
           <p className="mt-1.5 text-2xl font-bold tracking-tight">
-            {Number(campaign.nombre_participations ?? 0)}
+            {Number(campagne.nombre_participations ?? 0)}
           </p>
         </div>
 
@@ -64,8 +71,8 @@ export function CampaignCard({ campaign, index, onPlay }: Props) {
           disabled={!disponible}
           aria-label={
             disponible
-              ? `Jouer à ${campaign.titre}`
-              : `${campaign.titre}, campagne terminée`
+              ? `Jouer à ${campagne.titre}`
+              : `${campagne.titre}, campagne terminée`
           }
           className={`flex min-h-12 w-full items-center justify-center gap-3 rounded-xl text-sm font-semibold transition hover:brightness-110 disabled:cursor-not-allowed ${focus}`}
           style={{

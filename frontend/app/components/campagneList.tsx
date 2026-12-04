@@ -1,37 +1,41 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Campagne } from "../types/interface";
 import { Icon } from "./icon";
-import { CampaignCard } from "./campagneCard";
+import { CampagneCard } from "./campagneCard";
 
 type Filter = "Toutes" | "Disponibles" | "Terminées";
 
 export function CampagneList({
-  campaigns,
+  campagnes,
   onPlay,
 }: {
-  campaigns: Campagne[];
+  campagnes: Campagne[];
   onPlay: (campaignId: string) => void;
 }) {
   const [filter, setFilter] = useState<Filter>("Toutes");
   const [limit, setLimit] = useState(6);
 
-  const now = new Date();
+ const [now, setNow] = useState<Date | null>(null);
 
-  const isAvailable = (campaign: Campagne) => {
-    const dateDebut = new Date(campaign.date_debut);
-    const dateFin = new Date(campaign.date_fin);
+useEffect(() => {
+  setNow(new Date());
+}, []);
 
-    return now >= dateDebut && now <= dateFin;
+  const isAvailable = (campagne: Campagne) => {
+    const dateDebut = new Date(campagne.date_debut);
+    const dateFin = new Date(campagne.date_fin);
+
+    return now! >= dateDebut && now! <= dateFin;
   };
 
-  const availableCount = campaigns.filter(isAvailable).length;
+  const availableCount = campagnes.filter(isAvailable).length;
 
-  const filtered = campaigns.filter((campaign) => {
-    if (filter === "Disponibles") return isAvailable(campaign);
-    if (filter === "Terminées") return !isAvailable(campaign);
+  const filtered = campagnes.filter((campagne) => {
+    if (filter === "Disponibles") return isAvailable(campagne);
+    if (filter === "Terminées") return !isAvailable(campagne);
     return true;
   });
 
@@ -96,14 +100,14 @@ export function CampagneList({
         </div>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {filtered.slice(0, limit).map((campaign) => (
-            <CampaignCard
-              key={campaign.id}
-              campaign={campaign}
-              index={campaigns.findIndex(
-                (item) => item.id === campaign.id,
+          {filtered.slice(0, limit).map((campagne) => (
+            <CampagneCard
+              key={campagne.id}
+              campagne={campagne}
+              index={campagnes.findIndex(
+                (item) => item.id === campagne.id,
               )}
-              onPlay={() => onPlay(campaign.id)}
+              onPlay={() => onPlay(campagne.id)}
             />
           ))}
         </div>

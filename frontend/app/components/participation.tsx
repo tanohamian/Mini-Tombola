@@ -15,18 +15,16 @@ type ParticipationResult = {
 };
 
 type Props = {
-  campaign: Campagne;
+  campagne: Campagne;
   onBack: () => void;
 };
 
-export function Participation({ campaign, onBack }: Props) {
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [result, setResult] = useState<ParticipationResult | null>(null);
-  const [error, setError] = useState("");
-  const [playing, setPlaying] = useState(false);
-  const [rules, setRules] = useState(false);
-  const [accepted, setAccepted] = useState(false);
+export function Participation({ campagne, onBack }: Props) {
+  const [nom, setnom] = useState("");
+  const [numero, setnumero] = useState("");
+  const [resultat, setResultat] = useState<ParticipationResult | null>(null);
+  const [erreur, setErreur] = useState("");
+  const [jouer, setJouer] = useState(false);
 
   const focus =
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5426a8] focus-visible:ring-offset-4";
@@ -34,33 +32,30 @@ export function Participation({ campaign, onBack }: Props) {
   async function play(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    setError("");
-    setResult(null);
+    setErreur("");
+    setResultat(null);
 
-    if (!accepted) {
-      setError("Veuillez accepter les règles de participation.");
-      return;
-    }
 
     const dto: Participant = {
-      nom_participant: name.trim(),
-      numero_participant: phone.replace(/\D/g, ""),
+      nom_participant: nom.trim(),
+      numero_participant: numero.replace(/\D/g, ""),
     };
 
     try {
-      setPlaying(true);
+      setJouer(true);
 
-      const resultat = await ParticiperCampagne(dto, campaign.id);
+      const resultat = await ParticiperCampagne(dto, campagne.id);
+      console.log("resultat : ", resultat)
 
-      setResult(resultat);
+      setResultat(resultat);
     } catch (err) {
-      setError(
+      setErreur(
         err instanceof Error
           ? err.message
           : "Une erreur est survenue pendant votre participation.",
       );
     } finally {
-      setPlaying(false);
+      setJouer(false);
     }
   }
 
@@ -69,7 +64,7 @@ export function Participation({ campaign, onBack }: Props) {
   return (
     <section className="mx-auto max-w-[920px] py-5">
       <button
-        disabled={playing}
+        disabled={jouer}
         onClick={onBack}
         className={`mb-7 flex min-h-11 items-center gap-2 rounded-lg text-sm font-medium text-[#655c72] disabled:cursor-wait ${focusStyle}`}
       >
@@ -79,7 +74,6 @@ export function Participation({ campaign, onBack }: Props) {
 
       <div className="grid overflow-hidden rounded-3xl border border-[#e8e2ed] bg-white shadow-[0_16px_60px_-30px_#5426a830] md:grid-cols-2">
 
-        {/* Informations sur la campagne */}
         <div className="flex flex-col justify-between gap-12 bg-[#f1eafa] p-8 text-[#5426a8] md:p-10">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-2 text-xs font-semibold">
@@ -88,7 +82,7 @@ export function Participation({ campaign, onBack }: Props) {
             </span>
 
             <h1 className="mt-9 text-4xl leading-tight font-bold tracking-tight">
-              {campaign.titre}
+              {campagne.titre}
             </h1>
 
             <p className="mt-4 text-base leading-7">
@@ -98,15 +92,14 @@ export function Participation({ campaign, onBack }: Props) {
 
           <div className="border-t border-current/15 pt-6">
             <p className="text-2xl font-bold">
-              {campaign.nombre_participations ?? 0}
+              {campagne.nombre_participations ?? 0}
             </p>
             <p className="mt-1 text-sm">participants</p>
           </div>
         </div>
 
-        {/* Formulaire et résultat */}
         <div className="relative p-8 md:p-10">
-          {result ? (
+          {resultat ? (
             <div
               role="status"
               aria-live="polite"
@@ -114,24 +107,24 @@ export function Participation({ campaign, onBack }: Props) {
             >
               <span className="mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-[#fff2cd] text-[#94670d]">
                 <Icon
-                  name={result.lot ? "gift" : "spark"}
+                  name={resultat.lot ? "gift" : "spark"}
                   className="h-10 w-10"
                 />
               </span>
 
               <h2 className="text-2xl font-extrabold text-[#5426a8]">
-                {result.lot ? "FÉLICITATIONS !" : "DOMMAGE !"}
+                {resultat.lot ? "FÉLICITATIONS !" : "DOMMAGE !"}
               </h2>
 
               <p className="mt-4 text-base leading-7 text-[#6c6478]">
-                {result.lot
+                {resultat.lot
                   ? "Vous avez remporté ce magnifique cadeau !"
                   : "Cette fois-ci, vous n'avez pas gagné. Revenez demain ou tentez une autre campagne !"}
               </p>
 
-              {result.lot && (
+              {resultat.lot && (
                 <p className="mt-5 rounded-xl bg-[#fff7e3] p-4 text-lg font-bold text-[#805b10]">
-                  {result.lot.nom}
+                  {resultat.lot.nom}
                 </p>
               )}
 
@@ -163,8 +156,8 @@ export function Participation({ campaign, onBack }: Props) {
                     autoComplete="name"
                     required
                     placeholder="Alex Dupont"
-                    value={name}
-                    onChange={(event) => setName(event.target.value)}
+                    value={nom}
+                    onChange={(event) => setnom(event.target.value)}
                     className={`min-h-[52px] w-full rounded-xl border border-[#e3dce9] px-4 text-sm ${focusStyle}`}
                   />
                 </div>
@@ -180,34 +173,25 @@ export function Participation({ campaign, onBack }: Props) {
                     autoComplete="tel"
                     required
                     placeholder="07 12 34 56 78"
-                    value={phone}
-                    onChange={(event) => setPhone(event.target.value)}
+                    value={numero}
+                    onChange={(event) => setnumero(event.target.value)}
                     className={`min-h-[52px] w-full rounded-xl border border-[#e3dce9] px-4 text-sm ${focusStyle}`}
                   />
                 </div>
 
-                <label className="flex min-h-11 items-start gap-3 text-sm leading-6 text-[#726b7d]">
-                  <input
-                    type="checkbox"
-                    checked={accepted}
-                    onChange={(event) => setAccepted(event.target.checked)}
-                    className="mt-1 h-4 w-4 shrink-0 accent-[#5426a8] focus-visible:ring-2"
-                  />
-                  J'accepte les règles de participation.
-                </label>
 
-                {error && (
+                {erreur && (
                   <p role="alert" className="text-sm text-red-700">
-                    {error}
+                    {erreur}
                   </p>
                 )}
 
                 <button
-                  disabled={playing}
+                  disabled={jouer}
                   className={`flex min-h-[54px] w-full items-center justify-center gap-3 rounded-xl bg-[#5426a8] px-4 text-sm font-bold text-white disabled:cursor-wait disabled:opacity-70 ${focusStyle}`}
                 >
-                  {playing ? "Participation en cours…" : "JOUER MAINTENANT"}
-                  <Icon name={playing ? "spark" : "arrow"} />
+                  {jouer ? "Participation en cours…" : "JOUER MAINTENANT"}
+                  <Icon name={jouer ? "spark" : "arrow"} />
                 </button>
 
                 <p className="text-center text-xs text-[#726b7d]">
@@ -215,20 +199,6 @@ export function Participation({ campaign, onBack }: Props) {
                 </p>
               </form>
             </>
-          )}
-
-          <button
-            onClick={() => setRules((current) => !current)}
-            aria-expanded={rules}
-            className={`mt-6 min-h-11 rounded text-sm text-[#65507d] underline underline-offset-4 ${focusStyle}`}
-          >
-            Règles et confidentialité
-          </button>
-
-          {rules && (
-            <p className="mt-2 text-sm leading-6 text-[#726b7d]">
-              Une participation est autorisée par numéro de téléphone, par jour et par campagne. Le tirage est effectué par le serveur. Le résultat affiché correspond à celui retourné par le backend.
-            </p>
           )}
         </div>
       </div>

@@ -1,11 +1,11 @@
 import { Icon } from "./icon";
 
-export function EnTete({ onHome }: { onHome: () => void }) {
+export function EnTete({ retourAccueil }: { retourAccueil: () => void }) {
   return (
     <header className="border-b border-[#eae6e0] bg-white/60">
       <div className="mx-auto flex min-h-[88px] max-w-[1240px] items-center justify-between gap-5 px-6 md:px-10">
         <button
-          onClick={onHome}
+          onClick={retourAccueil}
           aria-label="Mini-Tombola, accueil"
           className="flex min-h-11 items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5426a8] focus-visible:ring-offset-4"
         >
