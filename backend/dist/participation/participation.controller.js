@@ -19,8 +19,8 @@ let ParticipationController = class ParticipationController {
     constructor(participationService) {
         this.participationService = participationService;
     }
-    create(createParticipationDto) {
-        return this.participationService.create(createParticipationDto);
+    create(createParticipationDto, campagneId) {
+        return this.participationService.create(createParticipationDto, campagneId);
     }
     findAll() {
         return this.participationService.findAll();
@@ -36,10 +36,11 @@ let ParticipationController = class ParticipationController {
     }
 };
 __decorate([
-    Post(),
+    Post(':campagneId/participations'),
     __param(0, Body()),
+    __param(1, Param('campagneId')),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [CreateParticipationDto]),
+    __metadata("design:paramtypes", [CreateParticipationDto, String]),
     __metadata("design:returntype", void 0)
 ], ParticipationController.prototype, "create", null);
 __decorate([
@@ -71,7 +72,7 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], ParticipationController.prototype, "remove", null);
 ParticipationController = __decorate([
-    Controller('participation'),
+    Controller('campagnes'),
     __metadata("design:paramtypes", [ParticipationService])
 ], ParticipationController);
 export { ParticipationController };

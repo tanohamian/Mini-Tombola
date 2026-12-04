@@ -3,8 +3,7 @@ import { AppModule } from './app.module.js';
 import { ValidationPipe } from '@nestjs/common';
 async function bootstrap() {
     const app = await NestFactory.create(AppModule);
-    await app.listen(process.env.PORT ?? 3000);
-    app.setGlobalPrefix('/api/v1');
+    app.setGlobalPrefix('api/v1');
     app.enableCors({
         origin: '*'
     });
@@ -12,6 +11,7 @@ async function bootstrap() {
         whitelist: true,
         transform: true
     }));
+    await app.listen(process.env.PORT ?? 7000);
 }
 await bootstrap();
 //# sourceMappingURL=main.js.map

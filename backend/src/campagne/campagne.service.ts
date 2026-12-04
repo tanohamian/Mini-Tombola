@@ -117,12 +117,19 @@ export class CampagneService {
   }
 
   async findAll() {
-    return await this.campagneRepository.find({
-      relations:{
-        lots:true,
-        participations:true
-      }
+    const campagnes = await this.campagneRepository.find({
+      relations: {
+        participations: true,
+      },
     });
+
+  return campagnes.map((campagne) => ({
+    id: campagne.id,
+    titre: campagne.titre,
+    date_debut: campagne.date_debut,
+    date_fin: campagne.date_fin,
+    nombre_participations: campagne.participations.length,
+  }));
   }
 
   async findOne(id: string) {

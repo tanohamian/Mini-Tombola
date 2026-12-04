@@ -5,7 +5,13 @@ export declare class CampagneController {
     private readonly campagneService;
     constructor(campagneService: CampagneService);
     create(createCampagneDto: CreateCampagneDto): Promise<import("./entities/campagne.entity.js").Campagne | null>;
-    findAll(): Promise<import("./entities/campagne.entity.js").Campagne[]>;
+    findAll(): Promise<{
+        id: string;
+        titre: string;
+        date_debut: Date;
+        date_fin: Date;
+        nombre_participations: number;
+    }[]>;
     findOne(id: string): Promise<import("./entities/campagne.entity.js").Campagne>;
     statistique(id: string): Promise<{
         participation: number;

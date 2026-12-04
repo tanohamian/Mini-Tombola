@@ -27,8 +27,12 @@ let LotService = class LotService {
             const lotRepository = manager.getRepository(Lot);
             const campagneRepository = manager.getRepository(Campagne);
             const campagne = await campagneRepository.findOne({
-                where: { id: campagneId },
-                relations: { lots: true },
+                where: {
+                    id: campagneId,
+                },
+                relations: {
+                    lots: true
+                }
             });
             if (!campagne) {
                 throw new NotFoundException("Cette campagne n'existe pas");
@@ -55,8 +59,9 @@ let LotService = class LotService {
                 campagne,
             });
             await lotRepository.save(nouveauLot);
-            campagne.probabilite_perte = 100 - nouveauTotal;
-            await campagneRepository.save(campagne);
+            await campagneRepository.update(campagneId, {
+                probabilite_perte: 100 - nouveauTotal,
+            });
             return nouveauLot;
         });
     }
