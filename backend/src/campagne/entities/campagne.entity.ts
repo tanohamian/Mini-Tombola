@@ -12,6 +12,7 @@ export class Campagne {
 
     @Column({type:'datetime'})
     date_debut!:Date
+    
     @Column({type:'datetime'})
     date_fin!:Date
 

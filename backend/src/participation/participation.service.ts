@@ -105,7 +105,7 @@ export class ParticipationService {
       
 
       if (lotGagne) {
-        const resultat = await lotRepository
+        /*const resultat = await lotRepository
           .createQueryBuilder()
           .update(Lot)
           .set({
@@ -113,7 +113,17 @@ export class ParticipationService {
           })
           .where('id = :id', { id: lotGagne.id })
           .andWhere('stock > 0')
-          .execute();
+          .execute();*/
+
+        const resultat = await lotRepository.update(
+          {
+            id:lotGagne.id,
+            stock:MoreThan(0)
+          },
+          {
+            stock:() => 'stock - 1'
+          }
+        )
 
         if (resultat.affected === 0) {
           throw new ConflictException(
