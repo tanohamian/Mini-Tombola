@@ -58,15 +58,17 @@ export class CampagneService {
       )
     }
 
-     //calculer la probabilité de perte
-    const probabilitePerte = 100 - totalProbabilite;
-
+   
     //comparer les deux de debut et de fin
     if (createCampagneDto.date_fin <= createCampagneDto.date_debut) {
       throw new BadRequestException(
         'La date de fin doit être supérieure à la date de début',
       );
     }
+
+      //calculer la probabilité de perte
+    const probabilitePerte = 100 - totalProbabilite;
+
 
     return await this.dataSource.transaction(async (manager)=>{
       //verifier si la campagne existe

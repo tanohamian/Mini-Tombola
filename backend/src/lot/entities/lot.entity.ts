@@ -18,6 +18,7 @@ export class Lot {
 
     @Column({type:'int'})
     stock!:number
+    
     @CreateDateColumn({type:'datetime'})
     created_At!:Date
     
