@@ -35,6 +35,9 @@ let ParticipationService = class ParticipationService {
             const campagne = await campagneRepository.findOne({
                 where: {
                     id: campagneId
+                },
+                relations: {
+                    participations: true
                 }
             });
             if (!campagne) {
@@ -88,20 +91,35 @@ let ParticipationService = class ParticipationService {
                 limite = limiteSuperieure;
             }
             if (lotGagne) {
-                const resultat = await lotRepository
-                    .createQueryBuilder()
-                    .update(Lot)
-                    .set({
-                    stock: () => 'stock - 1',
-                })
-                    .where('id = :id', { id: lotGagne.id })
-                    .andWhere('stock > 0')
-                    .execute();
+                const resultat = await lotRepository.update({
+                    id: lotGagne.id,
+                    stock: MoreThan(0)
+                }, {
+                    stock: () => 'stock - 1'
+                });
                 if (resultat.affected === 0) {
                     throw new ConflictException("Ce lot n'est malheureusement plus disponible.");
                 }
             }
-            const nouvelleParticipation = participationRepository.create({
+            let nouvelleParticipation;
+            const participantsJour = await participationRepository.find({
+                where: {
+                    date_participation: maintenant,
+                    campagne: {
+                        id: campagneId
+                    }
+                }
+            });
+            if (participantsJour.length == 9) {
+                nouvelleParticipation = participationRepository.create({
+                    nom_participant: createParticipationDto.nom_participant,
+                    numero_participant: createParticipationDto.numero_participant,
+                    date_participation: maintenant,
+                    campagne,
+                    lot: ,
+                });
+            }
+            nouvelleParticipation = participationRepository.create({
                 nom_participant: createParticipationDto.nom_participant,
                 numero_participant: createParticipationDto.numero_participant,
                 date_participation: maintenant,
@@ -109,8 +127,6 @@ let ParticipationService = class ParticipationService {
                 lot: lotGagne,
             });
             await participationRepository.save(nouvelleParticipation);
-            console.log("nouvelleParticipation.lot :", nouvelleParticipation.lot);
-            console.log("nom du lot :", nouvelleParticipation.lot?.nom);
             const lotsRestants = await lotRepository.find({
                 where: {
                     campagne: { id: campagneId },
