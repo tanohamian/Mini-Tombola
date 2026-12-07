@@ -43,10 +43,10 @@ let CampagneService = class CampagneService {
         if (createCampagneDto.lots.some(lot => lot.stock <= 0)) {
             throw new BadRequestException('Le stock de chaque lot doit être supérieur à zéro');
         }
-        const probabilitePerte = 100 - totalProbabilite;
         if (createCampagneDto.date_fin <= createCampagneDto.date_debut) {
             throw new BadRequestException('La date de fin doit être supérieure à la date de début');
         }
+        const probabilitePerte = 100 - totalProbabilite;
         return await this.dataSource.transaction(async (manager) => {
             const campagneExistante = await manager.findOne(Campagne, {
                 where: {

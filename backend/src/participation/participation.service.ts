@@ -27,6 +27,9 @@ export class ParticipationService {
       const campagne = await campagneRepository.findOne({
         where:{
           id:campagneId
+        }, 
+        relations:{
+          participations:true
         }
       })
 
@@ -60,6 +63,16 @@ export class ParticipationService {
         throw new ConflictException("Vous avez déja participé à cette campagne aujourd'hui")
       }
 
+      const particpantsJournee = await participationRepository.count({
+        where:{
+          date_participation:And(MoreThan(debutJournee),LessThan(finJournee)),
+          campagne:{
+            id:campagneId
+          }
+        }
+      })
+
+
       const lotsDisponibles = await lotRepository.find({
         where:{
           campagne:{
@@ -83,11 +96,23 @@ export class ParticipationService {
           "La somme des probabilités dépasse 100 %.",
         );
       }
+
+      let lotGagne: Lot | null = null;
+      const estDixiemeParticipant = particpantsJournee === 9
+
+      if(estDixiemeParticipant){
+        const indexAleatoire = Math.floor(
+          Math.random() * lotsDisponibles.length
+        )
+        lotGagne = lotsDisponibles[indexAleatoire]
+      }else{
       const nombreAleatoire = Math.random() * 100;
 
-      let limite = 0;
-      let lotGagne: Lot | null = null;
 
+      let limite = 0;
+     
+
+     
       for (const lot of lotsDisponibles) {
         const limiteSuperieure = limite + lot.probabilite;
 
@@ -101,19 +126,13 @@ export class ParticipationService {
 
         limite = limiteSuperieure;
       }
+      }
+
+      
 
       
 
       if (lotGagne) {
-        /*const resultat = await lotRepository
-          .createQueryBuilder()
-          .update(Lot)
-          .set({
-            stock: () => 'stock - 1',
-          })
-          .where('id = :id', { id: lotGagne.id })
-          .andWhere('stock > 0')
-          .execute();*/
 
         const resultat = await lotRepository.update(
           {
@@ -132,6 +151,9 @@ export class ParticipationService {
         }
       }
 
+
+    
+
       const nouvelleParticipation = participationRepository.create({
         nom_participant: createParticipationDto.nom_participant,
         numero_participant: createParticipationDto.numero_participant,
@@ -142,15 +164,16 @@ export class ParticipationService {
 
       await participationRepository.save(nouvelleParticipation);
 
-      console.log("nouvelleParticipation.lot :", nouvelleParticipation.lot);
-      console.log("nom du lot :", nouvelleParticipation.lot?.nom);
-
-      const lotsRestants = await lotRepository.find({
+      
+       const lotsRestants = await lotRepository.find({
         where: {
-          campagne: { id: campagneId },
+          campagne: {
+            id: campagneId,
+          },
           stock: MoreThan(0),
         },
       });
+      
 
       const nouvelleProbabiliteTotal = lotsRestants.reduce(
         (total, lot) => total + lot.probabilite,
@@ -161,6 +184,8 @@ export class ParticipationService {
       await campagneRepository.update(campagneId, {
         probabilite_perte: nouvelleProbabilitePerte,
       });
+
+      
 
       return {
         id:nouvelleParticipation.id,
